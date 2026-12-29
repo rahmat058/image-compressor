@@ -1,18 +1,21 @@
-# Image Compressor
+# 🖼️ Image Compressor
 
 Compress images from the terminal or a local web UI. Uses `sharp` (libvips) with TinyPNG and CloudConvert level settings: mozjpeg for JPEG, libimagequant palette for PNG, libwebp for WebP and AVIF via libaom.
 
 Every image produces a same-size compressed file plus mobile, tablet and desktop sizes.
 
-## Setup
+## 🌐 Live Demo
+
+Try it in the browser: **[https://image-compressor-4n4r.onrender.com/](https://image-compressor-4n4r.onrender.com/)**
+
+## ⚙️ Setup
 
 ```
-cd season-1/7.Frontend/3.Image-compressor
 pnpm install
 pnpm build
 ```
 
-## CLI
+## ⌨️ CLI
 
 Interactive:
 
@@ -39,7 +42,9 @@ pnpm start --input ./images --out ./out --format webp --quality balanced --resiz
 
 Dev run without build: `pnpm dev --input ./images`.
 
-## Web UI
+## 🖥️ Web UI
+
+Local:
 
 ```
 pnpm ui
@@ -47,7 +52,7 @@ pnpm ui
 
 Open http://localhost:4317. Drag images or a folder, pick format, quality and resize, then Compress. Download files one by one or all as a zip. Files stay in memory and never leave the machine.
 
-## Output
+## 📦 Output
 
 ```
 out/
@@ -63,7 +68,7 @@ out/
 - Images are never enlarged and source files are never modified.
 - Metadata (EXIF, GPS) is stripped.
 
-## Duplicate and rerun logic
+## 🔁 Duplicate and rerun logic
 
 The tool never redoes work that is already done.
 
@@ -72,7 +77,7 @@ The tool never redoes work that is already done.
 - If options change or the source file changes, only the affected outputs are recompressed.
 - If an output exists without a state entry, its mtime is compared with the source. Newer output is treated as up to date.
 
-## Quality presets
+## 🎚️ Quality presets
 
 | Preset | WebP | JPEG | PNG palette | AVIF |
 |---|---|---|---|---|
@@ -82,7 +87,7 @@ The tool never redoes work that is already done.
 
 WebP uses quality, effort 6, alpha quality 100 and smart subsampling, which matches CloudConvert's libwebp output.
 
-## Scripts
+## 🧰 Scripts
 
 | Command | Does |
 |---|---|
